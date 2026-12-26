@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --color-page: #f8f7f9;
+  --color-ink: #23202a;
+  --color-soft: #6a6472;
+  --color-line: #e6e2ea;
+  --color-accent: #a21c8a;
+  --color-tint: #f6eaf4;
+}
+
+@layer base {
+  html {
+    background: var(--color-page);
+    color: var(--color-ink);
+    font-variant-numeric: tabular-nums;
+    -webkit-tap-highlight-color: transparent;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+  button,
+  select,
+  label {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  h2 {
+    font-size: 1.1875rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+}
+
+@utility button-main {
+  @apply grid min-h-13.5 w-full place-items-center rounded-xl bg-accent px-4 text-lg font-semibold text-white active:opacity-80;
+}
+
+@utility button-line {
+  @apply grid min-h-13.5 w-full place-items-center rounded-xl border-[1.5px] border-accent px-4 text-lg font-semibold text-accent active:bg-tint;
+}
