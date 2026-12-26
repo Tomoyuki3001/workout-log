@@ -46,7 +46,7 @@ export function App() {
 
   useEffect(() => {
     scrollTo(0, 0);
-  }, [screen]);
+  }, [screen, first]);
 
   function changeUnit(next: Unit) {
     localStorage.setItem("unit", next);
@@ -71,7 +71,14 @@ export function App() {
       return <Progress log={log} unit={unit} today={today} exerciseId={first} />;
     if (screen === "settings")
       return <Settings unit={unit} changeUnit={changeUnit} log={log} />;
-    return <Home log={log} unit={unit} today={today} />;
+    return (
+      <Home
+        log={log}
+        unit={unit}
+        today={today}
+        finished={screen === "finished" ? day : undefined}
+      />
+    );
   }
 
   const current =

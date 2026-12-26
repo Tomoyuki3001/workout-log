@@ -21,7 +21,7 @@ test("only real days are accepted", () => {
 
 test("sets show one weight only when it stays the same", () => {
   assert.equal(log.showSets([set("d", 60, 8), set("d", 60, 7)], "kg"), "60 kg × 8, 7");
-  assert.equal(log.showSets([set("d", 60, 8), set("d", 62.5, 6)], "kg"), "60 kg × 8, 62.5 kg × 6");
+  assert.equal(log.showSets([set("d", 60, 8), set("d", 62.5, 6)], "kg"), "60\u00a0kg\u00a0×\u00a08, 62.5\u00a0kg\u00a0×\u00a06");
   assert.equal(log.showSets([set("d", 0, 8), set("d", 0, 7)], "kg"), "8, 7 reps");
 });
 
@@ -39,6 +39,12 @@ test("last time is the latest earlier day of the same exercise", () => {
 test("the best set of a day is the heaviest, then the most reps", () => {
   const sets = [set("2026-12-23", 60, 6), set("2026-12-23", 60, 8), set("2026-12-23", 55, 12), set("2026-12-16", 50, 8)];
   assert.deepEqual(log.bestByDay(sets, "bench").map((s) => [s.weight, s.reps]), [[50, 8], [60, 8]]);
+});
+
+test("the record is the first day of the heaviest set", () => {
+  const sets = [set("2026-12-26", 60, 8), set("2026-12-23", 60, 8), set("2026-12-21", 60, 7), set("2026-12-16", 50, 12)];
+  assert.equal(log.record(log.bestByDay(sets, "bench"))?.date, "2026-12-23");
+  assert.equal(log.record([]), undefined);
 });
 
 test("a backup can be read back, and a broken one is refused", () => {

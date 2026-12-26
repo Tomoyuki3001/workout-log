@@ -2,7 +2,9 @@ import { useState } from "react";
 import type { Log } from "../db.ts";
 import { addDays, byExercise, showDay, showSets, type Unit, weekOf } from "../log.ts";
 
-export function Home({ log, unit, today }: { log: Log; unit: Unit; today: string }) {
+type Props = { log: Log; unit: Unit; today: string; finished?: string };
+
+export function Home({ log, unit, today, finished }: Props) {
   const [shown, setShown] = useState(20);
   const byDay = Map.groupBy(log.sets, (set) => set.date);
   const days = [...byDay.keys()].sort().reverse();
@@ -10,10 +12,18 @@ export function Home({ log, unit, today }: { log: Log; unit: Unit; today: string
   const week = weekOf(today);
   const count = (list: string[]) => list.filter((day) => byDay.has(day)).length;
   const thisWeek = count(week);
+  const saved = finished ? byDay.get(finished) : undefined;
+  const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
   return (
     <>
       <h1>Home</h1>
+      {saved && (
+        <p role="status" className="mt-3.5 rounded-[10px] bg-tint px-3.5 py-3">
+          <b className="text-accent">Workout saved.</b>{" "}
+          {plural(byExercise(saved).size, "exercise")}, {plural(saved.length, "set")}
+        </p>
+      )}
       <p className="mt-3.5">
         <span className="text-[2.125rem] font-bold tracking-tight">{thisWeek}</span>{" "}
         {thisWeek === 1 ? "workout" : "workouts"} this week{" "}

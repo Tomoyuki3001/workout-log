@@ -60,6 +60,14 @@ export function Day({ log, unit, day, today, openId }: Props) {
       <a href={`#/add/${day}`} className={`mt-7 ${ids.length ? "button-line" : "button-main"}`}>
         Add exercise
       </a>
+      {done.size > 0 && (
+        <>
+          <a href={`#/finished/${day}`} className="mt-3 grid min-h-13.5 place-items-center rounded-xl bg-ink px-4 text-lg font-semibold text-white active:opacity-80">
+            {day === today ? "Finish workout" : "Done"}
+          </a>
+          <p className="mt-2 text-center text-sm text-soft">Each set is saved as you go.</p>
+        </>
+      )}
     </>
   );
 }

@@ -66,7 +66,9 @@ export function toKg(weight: number, unit: Unit): number {
 
 /** One set, such as "60 kg × 8", or "8 reps" when no weight was used. */
 export function showSet({ weight, reps }: SetEntry, unit: Unit): string {
-  return weight === 0 ? `${reps} reps` : `${showWeight(weight, unit)} ${unit} × ${reps}`;
+  const text = weight === 0 ? `${reps} reps` : `${showWeight(weight, unit)} ${unit} × ${reps}`;
+  // Keeps one set on one line.
+  return text.replaceAll(" ", "\u00a0");
 }
 
 /** "60 kg × 8, 8, 7" when the weight stays the same, or else every set. */
@@ -115,6 +117,11 @@ export function bestByDay(sets: SetEntry[], exerciseId: string): SetEntry[] {
       best.set(set.date, set);
   }
   return [...best.values()].toSorted((a, b) => a.date.localeCompare(b.date));
+}
+
+/** The heaviest set, then the most reps. The first day wins when they are equal. */
+export function record(best: SetEntry[]): SetEntry | undefined {
+  return best.toSorted((a, b) => b.weight - a.weight || b.reps - a.reps || a.date.localeCompare(b.date))[0];
 }
 
 /** Exercise ids, the most recently used first. */
